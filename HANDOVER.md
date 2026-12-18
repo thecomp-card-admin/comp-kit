@@ -20,3 +20,9 @@
 
 ## Update the kit
 Change files in `kit/`, then copy them into apps that use the kit. Apps do not pull kit updates automatically.
+
+## v0.2 (2026-12-18)
+- Theme hooks: `kit/kit.css` reads every look decision from CSS variables (color, type, shape, surface art, size). Each app keeps its identity in root `theme.css`, linked after the kit and app CSS on every page and listed in `ASSETS`.
+- `tests/offline.js` + `package.json` added (template test; apps add their own checks at step 4).
+- `/echo/` now links the icon (no stray `/favicon.ico` request offline).
+- Copied by hand into Tax Office and Blue Team Arcade (no auto-sync).
