@@ -1,12 +1,12 @@
 // Comp Kit service worker. Bump VERSION on every deploy so phones pick up changes.
 // Navigations: network first, cache fallback (fresh when online, works offline).
 // Other GET requests (same origin): cache first, refreshed in the background.
-const VERSION = 'comp-kit-v0.2.0';
+const VERSION = 'comp-kit-v0.4.0';
 const ASSETS = [
   './', './index.html', './app.js',
   './echo/', './echo/index.html',
   './manifest.webmanifest',
-  './kit/kit.css', './theme.css', './kit/store.js', './kit/fmt.js', './kit/pwa.js', './kit/backup.js',
+  './kit/kit.css', './theme.css', './kit/store.js', './kit/fmt.js', './kit/pwa.js', './kit/backup.js', './kit/swipe.js', './kit/account.js', './kit/sync.js', './kit/account-ui.js',
   './demo/seed.json',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'
 ];

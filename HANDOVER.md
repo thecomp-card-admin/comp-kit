@@ -26,3 +26,14 @@ Change files in `kit/`, then copy them into apps that use the kit. Apps do not p
 - `tests/offline.js` + `package.json` added (template test; apps add their own checks at step 4).
 - `/echo/` now links the icon (no stray `/favicon.ico` request offline).
 - Copied by hand into Tax Office and Blue Team Arcade (no auto-sync).
+
+## v0.3 (2026-12-18): swipe
+- `kit/swipe.js`: horizontal swipe = next/previous tab in nav order (`nav.tabs a[href^="#"]`). Ignores inputs, selects, sliders, the tab bar, sideways scrollers, `[data-noswipe]`, the outer 24 px (iOS back gesture) and any `ignore` selector the app passes (game areas). 60 px, mostly horizontal (|dx| >= 2|dy|), within 800 ms, one finger. Reduced motion: no slide.
+
+## v0.4 (2026-12-18): accounts + sync (design: project doc claude/accounts-sync-design.md, VP approved A-D)
+- `supabase/slate.sql`: table `slate_records` (user, app, store, id, jsonb, marker, `u`, device, seq), RLS own rows, read grants via `slate_grants` (DeskHub Pi user), RPC `push_slate` (newest `u` wins, ties higher device). Runs in Habits' `habit-app` project; Habits' `records` untouched.
+- `kit/account.js`: email 6-digit code (`create_user:false`), session `comp-acct` shared by every app on the origin, refresh under a Web Lock, no SDK.
+- `kit/sync.js`: app gives `toRecords(data)` + `apply(data, store, id, value|null)`; per-record hashes find changes; offline queue; first link pulls first (account wins unless the record carries its own newer `u`); other-account pause; demo never syncs.
+- `kit/account-ui.js`: sign-in card + header chip, themed by each app's theme.css.
+- Tests: `npm run test:sql` (23 checks: RLS isolation, grants, refused copies, markers, size cap, cascade) against `tests/supa-standin.js` (local Postgres 16 with Supabase roles + an Auth/REST gateway). App-level sync tests live in each app (Tax Office: tests/sync.js).
+- Copy kit files into apps by hand (no auto-sync); copy `supabase/slate.sql` + `tests/supa-standin.js` too.
