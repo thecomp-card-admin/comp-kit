@@ -1,7 +1,7 @@
 // Comp Kit service worker. Bump VERSION on every deploy so phones pick up changes.
 // Navigations: network first, cache fallback (fresh when online, works offline).
 // Other GET requests (same origin): cache first, refreshed in the background.
-const VERSION = 'comp-kit-v0.4.0';
+const VERSION = 'comp-kit-v0.4.2';
 const ASSETS = [
   './', './index.html', './app.js',
   './echo/', './echo/index.html',
