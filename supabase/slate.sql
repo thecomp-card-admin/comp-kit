@@ -132,3 +132,14 @@ grant execute on function public.push_slate(text, jsonb) to authenticated;
 -- from auth.users o, auth.users g, (values ('tax-office'), ('blue-team-arcade')) a(app)
 -- where o.email = 'YOUR-EMAIL' and g.email = 'DESKHUB-USER-EMAIL'
 -- on conflict do nothing;
+
+-- ---------------------------------------------------------------------------------------------
+-- PIPELINE GRANT (12-21): one-time, for the laptop's read-only `pipeline` user (create it first in
+-- Auth > Users, auto-confirm). It lets the laptop write pull lists next to the footage. Read-only.
+-- Replace the two emails, then run just these lines.
+--
+-- insert into public.slate_grants (owner, grantee, app)
+-- select o.id, g.id, a.app
+-- from auth.users o, auth.users g, (values ('card-desk'), ('guess-the-comp')) a(app)
+-- where o.email = 'YOUR-EMAIL' and g.email = 'PIPELINE-USER-EMAIL'
+-- on conflict do nothing;
