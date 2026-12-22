@@ -8,6 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
+<script src="kit/look.js" data-app="comp-kit"></script>
 <link rel="stylesheet" href="kit/kit.css">
 <link rel="stylesheet" href="theme.css">
 </head>
@@ -29,6 +30,7 @@
   <section class="card">
     <h2>Backup</h2>
     <div id="backup"></div>
+    <h2>Light or dark</h2><div id="look"></div>
   </section>
 </main>
 <footer class="footer">Built from Comp Kit. Data stays on this device.</footer>
@@ -38,6 +40,7 @@
   import { registerSW, wireInstall, wireOnline } from './kit/pwa.js';
 
   demoBanner(store);
+  CompLook.mount(document.getElementById('look'));
   wireInstall(document.getElementById('install'));
   wireOnline(document.getElementById('net'));
   registerSW('sw.js');

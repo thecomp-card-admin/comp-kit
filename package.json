@@ -1,7 +1,7 @@
 {
   "name": "comp-kit",
   "private": true,
-  "version": "0.4.2",
+  "version": "0.5.0",
   "scripts": {
     "test": "node tests/offline.js",
     "test:sql": "node tests/slate_sql.js"

@@ -21,3 +21,7 @@
 .echo {
   /* Echo Show 8 overrides (1280x800, Silk). */
 }
+
+/* Light look on :root above; its dark version goes here. */
+:root[data-look=dark] {
+}
